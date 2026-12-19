@@ -26,6 +26,12 @@ for (const post of parsed.posts) {
   }
 }
 
+const handles = new Set(parsed.posts.map((post) => String(post).split('/')[3].toLowerCase()));
+if (handles.size !== 1) {
+  console.error('POSTS.json posts must all come from one X account');
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(join(botDir, 'POSTS.json'), join(outputDir, 'POSTS.json'));
 console.log(`POSTS.json ok, ${parsed.posts.length} post(s) copied`);
